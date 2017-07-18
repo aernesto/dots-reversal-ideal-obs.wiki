@@ -50,7 +50,12 @@ We describe here in plain English how a user might launch a set of simulations.
 3. Call the Experiment.launch() method
 4. An _Experiment_log.txt_ file is generated, explaining how to retrieve the generated data, and how the latter might be exploited.
  
-The Experiment.launch() method will itself generate the appropriate **ExpTrial** and **ObsTrial** objects, and store all the relevant information in an SQL database.
+## The Experiment.launch() method 
+Generates a `for` loop, that loops over trials.  
+At each loop iteration, performs the following:
+- create an instance of **ExpTrial**
+- create an instance of **ObsTrial**
+- call the ObsTrial.inference() method and store all the relevant information in an SQL database.
 
 # GUI
 In time, it might not be too hard to design a simple GUI with the `Tkinter` module in Python.
