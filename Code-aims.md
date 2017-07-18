@@ -22,3 +22,8 @@ Answer:
 
 > - YES, we will add this last feature that you mention: Changing the SNR within a trial. However, note that the SNR has somehow two interpretations. One interpretation corresponds to the observation noise that the ideal-observer uses in its inference process (to compute its likelihoods); and the other interpretation is merely the noise level set by the experimenter (corresponding to the coherence level in the dots task). Which of these two SNRs will we vary?
 Also, what will control the time of SNR switch within a trial? Will it be a random time?
+
+Second-level answers:
+> - a true ideal observer could, in principle, exploit knowledge of a predictable end of the trial.. but if that isn't built in to the model, then no, it probably doesn't matter. However, the key psychometric measure in humans and monkeys is performance accuracy for each coherence and hazard rate as a function of time following the final change-point within each trial... so the model should somehow produce comparable functions.
+
+> - like in the experiment, you should be able to produce variable coherence within a trial. We're still figuring out the timing -- we'll have to do some pilots on human subjects first. The first-pass attempt will be a linear ramp from 100% to the test coherence occurring over 1 sec.
