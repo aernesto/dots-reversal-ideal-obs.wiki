@@ -9,18 +9,21 @@ For instance, several ideal-observers will vary, on the basis of:
 - their prior hyperparameters 
 - the timestep they use between each observation
 - their observation noise (likelihoods)  
+
 This suggests the creation of an **IdealObs** object (or class), with constants associated to it for each of the features listed above. Note that an ideal-observer's main purpose is to accumulate evidence optimally in order to make a perceptual decision. Therefore, this class will contain the relevant methods for evidence accumulation and decision making.
 
 Another example concerns the stimulus. Each trial consists in the presentation of a stimulus, and several stimulus vary on the basis of:
 - their length
 - their initial state
 - their change point times  
+
 This suggests the creation of a **Stimulus** object, with the constants listed above.
 
 The overall constants set by the experimenter, such as:
 - the set of hazard rates to try, 
 - the set of allowable stimulus durations, 
 - the set of SNR values to use for the stimulus  
+
 can all be set in an overarching **Experiment** class.
 
 For a given ideal-observer, at each trial, the observer makes observations and performs sequential inference in order to make a decision at the end of the trial. This suggests a subclass of IdealObs that we call **ObsTrial**, that contains the vector of observations made in a specific trial, together with the data resulting from the observer's inference process.
