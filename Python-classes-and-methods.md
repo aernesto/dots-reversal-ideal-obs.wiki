@@ -55,7 +55,8 @@ Generates a `for` loop, that loops over trials.
 At each loop iteration, performs the following:
 - create an instance of **ExpTrial**
 - create an instance of **ObsTrial**
-- call the ObsTrial.inference() method and store all the relevant information in an SQL database.
+- call the ObsTrial.inference() method 
+- Call the ExpTrial.save() and ObsTrial.save() methods to store all the relevant information in an SQL database.
 
 # GUI
 In time, it might not be too hard to design a simple GUI with the `Tkinter` module in Python.
