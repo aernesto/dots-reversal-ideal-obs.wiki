@@ -1,24 +1,16 @@
 # TO BE SET BY USER
-1 Set the two environment states (defaults = +1, -1)  
-
-2 Set the observation noise (default = Gaussian distributions centered at +1, -1. Std dev to be set) (1 and 2 completely determine the SNR)  
-
-3 Set the Total stimulus presentation time  
-
-4 Set a time step dt, in order to use the discrete-time equations. (everything is simpler if dt divides the total stimulus presentation time.)  
-
-5 Set the true hazard rate of the environment  
-
-6 Set the Beta prior over the subjective hazard rate (allow for the two extremes, delta prior and flat prior)  
-
-7 Set number of independent trials to simulate with the above settings  
-
-8 Set the true initial distribution over environmental states, to be used at the start of each trial  
-
-9 Set the observer’s prior over the environmental states, that it uses at the start of the inference process in each trial.  
+1. Set the two environment states (defaults = +1, -1)  
+1. Set the observation noise (default = Gaussian distributions centered at +1, -1. Std dev to be set) (1 and 2 completely determine the SNR)  
+1. Set the Total stimulus presentation time  
+1. Set a time step dt, in order to use the discrete-time equations. (everything is simpler if dt divides the total stimulus presentation time.)  
+1. Set the true hazard rate of the environment  
+1. Set the Beta prior over the subjective hazard rate (allow for the two extremes, delta prior and flat prior)  
+1. Set number of independent trials to simulate with the above settings  
+1. Set the true initial distribution over environmental states, to be used at the start of each trial  
+1. Set the observer’s prior over the environmental states, that it uses at the start of the inference process in each trial.  
 
 # THAT CAN BE OUTPUTTED BY THE CODE
-1 Performance of ideal-observer, in % correct.  
+1. Performance of ideal-observer, in % correct.  
 
 # Comments:
 > As for the code features.. in general they look great. One possibly minor point is that defining SNR via 1 & 2 may make it awkward to deal with SNR=0 case (inf STD), which is an important case to consider... also you will want to specify trial duration in a flexible and intuitive way (for real subjects we use a separate (fixed) hazard rate that governs when a given trial will end, to make it unpredictable. Finally, will you build in a way to change SNR within a trial, like we are planning on doing in the human psychophysics?
