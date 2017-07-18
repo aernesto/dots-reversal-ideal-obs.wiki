@@ -40,12 +40,18 @@ We describe here in plain English how a user might launch a set of simulations.
 
 1. Create an instance of the **Experiment** object, where the following parameters are selected:
 + SNR values and behavior
-+ trials structure
-+ 
++ trials structure (i.e. the different types of trials to interleave, and how to interleave them)
++ trial number(s) (total number of each trial type)
++ type of output desired (e.g. performance for each trial type, history of sitmuli for each trial, history of observer's decisions, etc.)
 2. Create an instance of the **IdealObs** object, where the following parameters are selected:
++ prior over hazard rate
++ prior over state
++ timestep between observations (for the discrete-time algorithm)
 3. Call the Experiment.launch() method
 4. An _Experiment_log.txt_ file is generated, explaining how to retrieve the generated data, and how the latter might be exploited.
  
+The Experiment.launch() method will itself generate the appropriate **ExpTrial** and **ObsTrial** objects, and store all the relevant information in an SQL database.
+
 
 Each title below corresponds to a class name. 
 Within each class, methods are listed
