@@ -35,7 +35,7 @@ For a given ideal-observer, at each trial, the observer makes observations and p
 
 ---
 
-# Launch of a set of simulation from the user
+# Launching a set of simulations
 We describe here in plain English how a user might launch a set of simulations.
 
 1. Create an instance of the **Experiment** object, where the following parameters are selected:
