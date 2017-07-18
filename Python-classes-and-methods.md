@@ -52,6 +52,8 @@ We describe here in plain English how a user might launch a set of simulations.
  
 The Experiment.launch() method will itself generate the appropriate **ExpTrial** and **ObsTrial** objects, and store all the relevant information in an SQL database.
 
+# GUI
+In type, it might not be too hard to design a simple GUI with the `Tkinter` module in Python.
 
 Each title below corresponds to a class name. 
 Within each class, methods are listed
