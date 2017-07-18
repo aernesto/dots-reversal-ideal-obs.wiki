@@ -34,6 +34,19 @@ can all be set in an overarching **Experiment** class.
 For a given ideal-observer, at each trial, the observer makes observations and performs sequential inference in order to make a decision at the end of the trial. This suggests a subclass of IdealObs that we call **ObsTrial**, that contains the vector of observations made in a specific trial, together with the data resulting from the observer's inference process.
 
 ---
+
+# Launch of a set of simulation from the user
+We describe here in plain English how a user might launch a set of simulations.
+
+1. Create an instance of the **Experiment** object, where the following parameters are selected:
++ SNR values and behavior
++ trials structure
++ 
+2. Create an instance of the **IdealObs** object, where the following parameters are selected:
+3. Call the Experiment.launch() method
+4. An _Experiment_log.txt_ file is generated, explaining how to retrieve the generated data, and how the latter might be exploited.
+ 
+
 Each title below corresponds to a class name. 
 Within each class, methods are listed
 # Experiment
