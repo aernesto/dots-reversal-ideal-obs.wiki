@@ -1,4 +1,4 @@
-Welcome to the dots-reversal-ideal-obs wiki!
+Welcome to the **dots-reversal-ideal-obs** wiki!
 
 Check out the [[Code aims|Code aims]] page for an overview of code requirements.
 
