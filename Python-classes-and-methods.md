@@ -18,7 +18,7 @@ Contains overall constants for the whole experiment, set by the experimenter, su
 
 Contains also methods to launch trials.
 
-### attributes:
+### Attributes:
 + `states` -- array -- states of the environment
 + `setof_stim_noise` -- array -- set of noise values to use for stimulus construction
 + `setof_trial_dur` -- array -- set of durations to use for trial construction
@@ -28,7 +28,7 @@ Contains also methods to launch trials.
 + `results` -- matrix -- to be defined
 
 
-### methods:
+### Methods:
 + `launch()`    
 Generates a `for` loop, that loops over trials.  
 At each loop iteration, performs the following:
@@ -46,7 +46,7 @@ same as `launch()` but with parallel computing
 ### Description
 Contains the stimulus time length, and SNR information.
 
-### attributes:
+### Attributes:
 + `true_h` -- scalar -- true hazard rate of the environment in Hz
 + `duration` -- scalar -- stimulus duration in msec
 + `stim_noise` -- array -- stdev of stimulus generation distributions
@@ -56,7 +56,7 @@ Contains the stimulus time length, and SNR information.
 + `cp_times` -- array -- change point times
 + `tot_trial` -- copied from instance of class **Experiment** 
 
-### methods:
+### Methods:
 + `gen_cp()`  
 generates the change point times in a particular trial. Code exists already in MATLAB form. 
 This function should store the seed of its rng.
@@ -71,11 +71,11 @@ Each trial consists in the presentation of a stimulus, and several stimulus vary
 
 Contains the sequential stimulus presented in a single trial, together with the change point times associated to it, and the initial state H0.
 
-### attributes:
+### Attributes:
 + `stim` -- array -- actual stimulus values presented to observer. Time is discretized at this point.
 + `trial_number` -- copied from instance of class **ExpTrial**
 
-### methods:
+### Methods:
 + `gen_stim()`  
 Generates the stimulus for a specific trial. Needs to store the seed of its rng.
 
@@ -88,7 +88,7 @@ Several ideal-observers will vary, on the basis of:
 
 This suggests the creation of an **IdealObs** object (or class), with constants associated to it for each of the features listed above. Note that an ideal-observer's main purpose is to accumulate evidence optimally in order to make a perceptual decision. Therefore, this class will contain the relevant methods for _evidence accumulation_ and _decision making_.
  
-### attributes:
+### Attributes:
 + `prior_h` -- array -- contains parameters alpha and beta for the Gamma prior over h
 + `prior_states` -- array -- prior knowledge of the observer about the envt: i.e. prior distribution
 + `dt` -- scalar -- time step in msec used by observer to sample continuous-time stimulus.
@@ -96,7 +96,7 @@ This suggests the creation of an **IdealObs** object (or class), with constants 
 
 **Note**: for simplicity, at first, take the same time step for stimulus discretization (during stimulus generation) and stimulus sampling from the observer. Also, take `obs_noise` = `stim_noise`.
 
-### methods:
+### Methods:
 None
 
 ## class: ObsTrial (level 4)
@@ -105,14 +105,14 @@ For a given ideal-observer, at each trial, the observer makes observations and p
 
 Contains set of observations resulting from a single trial, together with the final decision of the observer.
 
-### attributes:
+### Attributes:
 + `obs_noise` -- copied from instance of class **IdealObs**
 + `trial_number` -- copied from instance of class **ExpTrial**
 + `obs` -- array -- scalar values of the actual sequential observations made during a trial
 + `llr` -- array -- value of the log-likelihood ratio computed by observer at each time step.
 + `decision` -- element of `states` representing the decision made by the observer at end of trial
 
-### methods:
+### Methods:
 + `gen_obs()`  
 Generates the observations, given a stimulus array as input. For simplicity, merely copy the stimulus.
 + `infer()`  
