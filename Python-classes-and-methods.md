@@ -12,7 +12,7 @@ For instance, several ideal-observers will vary, on the basis of:
 - the timestep they use between each observation
 - their observation noise (likelihoods)  
 
-This suggests the creation of an **IdealObs** object (or class), with constants associated to it for each of the features listed above. Note that an ideal-observer's main purpose is to accumulate evidence optimally in order to make a perceptual decision. Therefore, this class will contain the relevant methods for evidence accumulation and decision making.
+This suggests the creation of an **IdealObs** object (or class), with constants associated to it for each of the features listed above. Note that an ideal-observer's main purpose is to accumulate evidence optimally in order to make a perceptual decision. Therefore, this class will contain the relevant methods for _evidence accumulation_ and _decision making_.
 
 ---
 Another example concerns the stimulus. Each trial consists in the presentation of a stimulus, and several stimulus vary on the basis of:
