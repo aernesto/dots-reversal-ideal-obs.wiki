@@ -17,7 +17,15 @@ Contains overall constants for the whole experiment, set by the experimenter, su
 
 Contains also methods to launch trials.
 
-### method: Experiment.launch()  
+### attributes:
++ `states`
++ `setof_stim_noise`
++ `setof_stim_dur`
+
+
+
+### methods
++ Experiment.launch()  
 Generates a `for` loop, that loops over trials.  
 At each loop iteration, performs the following:
 - create an instance of **ExpTrial**
