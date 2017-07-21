@@ -6,8 +6,6 @@ We want to build a code architecture in Python that will render the simulations 
 
 To this end, we plan on matching general classes in our code with global concepts in our research.  
 
-For a given ideal-observer, at each trial, the observer makes observations and performs sequential inference in order to make a decision at the end of the trial. This suggests a subclass of IdealObs that we call **ObsTrial**, that contains the vector of observations made in a specific trial, together with the data resulting from the observer's inference process.
-
 # Launching a set of simulations
 We describe here in plain English how a user might launch a set of simulations.
 
@@ -62,4 +60,7 @@ Several ideal-observers will vary, on the basis of:
 This suggests the creation of an **IdealObs** object (or class), with constants associated to it for each of the features listed above. Note that an ideal-observer's main purpose is to accumulate evidence optimally in order to make a perceptual decision. Therefore, this class will contain the relevant methods for _evidence accumulation_ and _decision making_.
  
 ### ObsTrial
+
+For a given ideal-observer, at each trial, the observer makes observations and performs sequential inference in order to make a decision at the end of the trial. This suggests a subclass of IdealObs that we call **ObsTrial**, that contains the vector of observations made in a specific trial, together with the data resulting from the observer's inference process.
+
 Contains set of observations resulting from a single trial, together with the final decision of the observer.
