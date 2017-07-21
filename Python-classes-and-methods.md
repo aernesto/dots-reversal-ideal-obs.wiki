@@ -7,7 +7,7 @@ We want to build a code architecture in Python that will render the simulations 
 To this end, we plan on matching general classes in our code with global concepts in our research.  
 
 # List of classes and their methods
-## Experiment
+## class: Experiment
 Contains overall constants for the whole experiment, set by the experimenter, such as:
 - the set of hazard rates to try, 
 - the set of allowable stimulus durations, 
@@ -23,16 +23,16 @@ At each loop iteration, performs the following:
 - call the ObsTrial.inference() method 
 - Call the ExpTrial.save() and ObsTrial.save() methods to store all the relevant information in an SQL database.
 
-## ExpTrial
+## class: ExpTrial
 Contains the stimulus time length, and SNR information.
-## Stimulus
+## class: Stimulus
 Each trial consists in the presentation of a stimulus, and several stimulus vary on the basis of:
 - their length
 - their initial state
 - their change point times  
 
 Contains the sequential stimulus presented in a single trial, together with the change point times associated to it, and the initial state H0.
-## IdealObs
+## class: IdealObs
 Several ideal-observers will vary, on the basis of:
 - their prior hyperparameters (hazard rate + Envt)
 - the timestep they use between each observation
@@ -40,7 +40,7 @@ Several ideal-observers will vary, on the basis of:
 
 This suggests the creation of an **IdealObs** object (or class), with constants associated to it for each of the features listed above. Note that an ideal-observer's main purpose is to accumulate evidence optimally in order to make a perceptual decision. Therefore, this class will contain the relevant methods for _evidence accumulation_ and _decision making_.
  
-## ObsTrial
+## class: ObsTrial
 
 For a given ideal-observer, at each trial, the observer makes observations and performs sequential inference in order to make a decision at the end of the trial. This suggests a subclass of IdealObs that we call **ObsTrial**, that contains the vector of observations made in a specific trial, together with the data resulting from the observer's inference process.
 
