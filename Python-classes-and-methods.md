@@ -28,7 +28,7 @@ Contains also methods to launch trials.
 
 
 ### methods:
-+ Experiment.launch()  
++ `launch()`    
 Generates a `for` loop, that loops over trials.  
 At each loop iteration, performs the following:
 - create an instance of **ExpTrial**
@@ -36,9 +36,27 @@ At each loop iteration, performs the following:
 - call the ObsTrial.inference() method 
 - Call the ExpTrial.save() and ObsTrial.save() methods to store all the relevant information in an SQL database.
 
++ `save()`  
+
++ `parallel_launch()`  
+same as `launch()` but with parallel computing
+
 ## class: ExpTrial (level 2)
 Contains the stimulus time length, and SNR information.
-## class: Stimulus
+
+### attributes:
++ `true_h` -- scalar -- true hazard rate of the environment in Hz
++ `duration` -- scalar -- stimulus duration in msec
++ `stim_noise` -- array -- stdev of stimulus generation distributions
++ `trial_number` -- integer -- incremented by one at each new trial
++ `init_state` -- element of `states` -- initial state of envt at beginning of trial
++ `end_state` -- element of `states` -- end state of envt at end of trial
++ `cp_times` -- array -- change point times
++ `tot_trial` -- inherited from **Experiment** class
+
+### methods:
+
+## class: Stimulus (level 3)
 Each trial consists in the presentation of a stimulus, and several stimulus vary on the basis of:
 - their length
 - their initial state
@@ -54,7 +72,7 @@ Several ideal-observers will vary, on the basis of:
 
 This suggests the creation of an **IdealObs** object (or class), with constants associated to it for each of the features listed above. Note that an ideal-observer's main purpose is to accumulate evidence optimally in order to make a perceptual decision. Therefore, this class will contain the relevant methods for _evidence accumulation_ and _decision making_.
  
-## class: ObsTrial (level 2)
+## class: ObsTrial (level 4)
 
 For a given ideal-observer, at each trial, the observer makes observations and performs sequential inference in order to make a decision at the end of the trial. This suggests a subclass of IdealObs that we call **ObsTrial**, that contains the vector of observations made in a specific trial, together with the data resulting from the observer's inference process.
 
