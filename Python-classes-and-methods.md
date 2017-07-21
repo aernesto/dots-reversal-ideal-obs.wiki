@@ -18,13 +18,16 @@ Contains overall constants for the whole experiment, set by the experimenter, su
 Contains also methods to launch trials.
 
 ### attributes:
-+ `states`
-+ `setof_stim_noise`
-+ `setof_stim_dur`
++ `states` -- array -- states of the environment
++ `setof_stim_noise` -- array -- set of noise values to use for stimulus construction
++ `setof_trial_dur` -- array -- set of durations to use for trial construction
++ `tot_trial` -- integer -- total number of trials
++ `outputs` -- string -- type of output requested by experimenter
++ `setof_h` -- array -- set of hazard rates, in Hz, to use for stimulus construction
++ `results` -- matrix -- to be defined
 
 
-
-### methods
+### methods:
 + Experiment.launch()  
 Generates a `for` loop, that loops over trials.  
 At each loop iteration, performs the following:
