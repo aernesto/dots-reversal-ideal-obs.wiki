@@ -47,6 +47,7 @@ same as `launch()` but with parallel computing
 Contains the stimulus time length, and SNR information.
 
 ### Attributes:
++ `expt` -- reference to parent **Experiment** object
 + `true_h` -- scalar -- true hazard rate of the environment in Hz
 + `duration` -- scalar -- stimulus duration in msec
 + `stim_noise` -- array -- stdev of stimulus generation distributions
@@ -54,7 +55,7 @@ Contains the stimulus time length, and SNR information.
 + `init_state` -- element of `states` -- initial state of envt at beginning of trial
 + `end_state` -- element of `states` -- end state of envt at end of trial
 + `cp_times` -- array -- change point times
-+ `tot_trial` -- copied from instance of class **Experiment** 
++ `tot_trial` -- defined as `self.expt.tot_trial`, i.e. copied from referenced class
 
 ### Methods:
 + `gen_cp()`  
@@ -73,8 +74,9 @@ Each trial consists in the presentation of a stimulus, and several stimulus vary
 Contains the sequential stimulus presented in a single trial, together with the change point times associated to it, and the initial state H0.
 
 ### Attributes:
++ `exp_trial` -- reference to parent **ExpTrial** object
 + `stim` -- array -- actual stimulus values presented to observer. Time is discretized at this point.
-+ `trial_number` -- copied from instance of class **ExpTrial**
++ `trial_number` -- defined as `self.exp_trial.trial_number`, i.e. copied from instance of class **ExpTrial**
 
 ### Methods:
 + `gen_stim()`  
@@ -90,6 +92,7 @@ Several ideal-observers will vary, on the basis of:
 This suggests the creation of an **IdealObs** object (or class), with constants associated to it for each of the features listed above. Note that an ideal-observer's main purpose is to accumulate evidence optimally in order to make a perceptual decision. Therefore, this class will contain the relevant methods for _evidence accumulation_ and _decision making_.
  
 ### Attributes:
++ `expt` -- reference to parent **Experiment** object
 + `prior_h` -- array -- contains parameters alpha and beta for the Gamma prior over h
 + `prior_states` -- array -- prior knowledge of the observer about the envt: i.e. prior distribution
 + `dt` -- scalar -- time step in msec used by observer to sample continuous-time stimulus.
@@ -107,6 +110,9 @@ For a given ideal-observer, at each trial, the observer makes observations and p
 Contains set of observations resulting from a single trial, together with the final decision of the observer.
 
 ### Attributes:
++ `exp_trial` -- reference to parent **ExpTrial** object
++ `observer` -- reference to parent **IdealObs** object
++ `stimulus` -- reference to parent **Stimulus** object
 + `obs_noise` -- copied from instance of class **IdealObs**
 + `trial_number` -- copied from instance of class **ExpTrial**
 + `obs` -- array -- scalar values of the actual sequential observations made during a trial
