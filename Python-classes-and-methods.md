@@ -7,7 +7,9 @@ We want to build a code architecture in Python that will render the simulations 
 To this end, we plan on matching general classes in our code with global concepts in our research.  
 
 # List of classes and their methods
-I introduce, informally, a class hierarchy. Overarching classes have level 1, the more fine-grained a class is, the higher the level.
+![class diagram](./images/classdiag.png)
+
+I introduce, informally, a class hierarchy. Overarching classes have level 1. The more fine-grained a class is, the higher the level.
 
 ## class: Experiment (level 1)
 ### Description
