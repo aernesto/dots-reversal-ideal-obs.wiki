@@ -32,10 +32,10 @@ Contains also methods to launch trials.
 + `launch()`    
 Generates a `for` loop, that loops over trials.  
 At each loop iteration, performs the following:
-- create an instance of **ExpTrial**
-- create an instance of **ObsTrial**
-- call the ObsTrial.inference() method 
-- Call the ExpTrial.save() and ObsTrial.save() methods to store all the relevant information in an SQL database.
+- - create an instance of **ExpTrial**
+- - create an instance of **ObsTrial**
+- - call the ObsTrial.inference() method 
+- - Call the ExpTrial.save() and ObsTrial.save() methods to store all the relevant information in an SQL database.
 
 + `save()`  
 
