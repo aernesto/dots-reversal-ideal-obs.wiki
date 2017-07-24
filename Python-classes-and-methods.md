@@ -9,7 +9,8 @@ To this end, we plan on matching general classes in our code with global concept
 # List of classes and their methods
 ![class diagram](./images/classdiag.png)
 
-I introduce, informally, a class hierarchy. Overarching classes have level 1. The more fine-grained a class is, the higher the level.
+I introduce, informally, a class hierarchy. Overarching classes have level 1. The more fine-grained a class is, the higher the level. _Note that arrows in the class diagram above **do not** represent class inheritance_. Rather, I pass parent classes to child classes as [reference](https://stackoverflow.com/questions/15989217/how-to-set-and-get-a-parent-class
+-attribute-from-an-inherited-class-in-python).
 
 ## class: Experiment (level 1)
 ### Description
