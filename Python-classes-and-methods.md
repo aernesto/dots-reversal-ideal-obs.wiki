@@ -60,6 +60,7 @@ Contains the stimulus time length, and SNR information.
 + `gen_cp()`  
 generates the change point times in a particular trial. Code exists already in MATLAB form. 
 This function should store the seed of its rng.
++ `compute_endstate()`  
 
 ## class: Stimulus (level 3)
 
