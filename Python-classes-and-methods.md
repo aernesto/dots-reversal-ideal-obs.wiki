@@ -40,7 +40,7 @@ At each loop iteration, performs the following:
   - create an instance of **ObsTrial**
   - call the ObsTrial.infer() method  
 After execution of the loop above, call the Experiment.save() method to store all the relevant information (in an SQL database?).
-+ `switch()`
++ `switch()`  
 Returns the opposite environment state as the one given as argument
 
 + `save()`  
