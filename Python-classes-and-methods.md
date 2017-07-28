@@ -28,6 +28,7 @@ Contains also methods to launch trials.
 + `outputs` -- string -- type of output requested by experimenter
 + `setof_h` -- array -- set of hazard rates, in Hz, to use for stimulus construction
 + `results` -- matrix -- to be defined
++ `exp_prior` -- array -- prior used by experimenter to create H_0 at beginning of each trial
 
 
 ### Methods:
