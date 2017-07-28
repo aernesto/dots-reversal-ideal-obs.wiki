@@ -29,6 +29,7 @@ Contains also methods to launch trials.
 + `setof_h` -- array -- set of hazard rates, in Hz, to use for stimulus construction
 + `results` -- matrix -- to be defined
 + `exp_prior` -- array -- prior used by experimenter to create H_0 at beginning of each trial
++ `exp_dt` -- integer -- number of msec between each frame presentation
 
 
 ### Methods:
@@ -39,6 +40,8 @@ At each loop iteration, performs the following:
   - create an instance of **ObsTrial**
   - call the ObsTrial.infer() method  
 After execution of the loop above, call the Experiment.save() method to store all the relevant information (in an SQL database?).
++ `switch()`
+Returns the opposite environment state as the one given as argument
 
 + `save()`  
 
