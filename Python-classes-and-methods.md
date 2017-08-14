@@ -21,7 +21,7 @@ Contains overall constants for the whole experiment, set by the experimenter, su
 Contains also methods to launch trials.
 
 ### Attributes:
-+ `states` -- array -- states of the environment
++ `states` -- array -- states of the environment. By convention, `states[0]` corresponds to H+
 + `setof_stim_noise` -- array -- set of noise values to use for stimulus construction
 + `setof_trial_dur` -- array -- set of durations to use for trial construction
 + `tot_trial` -- integer -- total number of trials
@@ -68,6 +68,8 @@ Contains the stimulus time length, and SNR information.
 generates the change point times in a particular trial. Code exists already in MATLAB form. 
 This function should store the seed of its rng.
 + `compute_endstate()`  
++ `randlh()`
+generates a random stimulus
 
 ## class: Stimulus (level 3)
 
@@ -107,7 +109,8 @@ This suggests the creation of an **IdealObs** object (or class), with constants 
 **Note**: for simplicity, at first, take the same time step for stimulus discretization (during stimulus generation) and stimulus sampling from the observer. Also, take `obs_noise` = `stim_noise`.
 
 ### Methods:
-None
++ `lh()`
+computes the likelihood of a particular observation, conditioning on the state of the environment.
 
 ## class: ObsTrial (level 4)
 ### Description
