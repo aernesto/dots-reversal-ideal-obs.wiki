@@ -97,6 +97,8 @@ Contains the sequential stimulus presented in a single trial, together with the 
 + `exp_trial` -- reference to parent **ExpTrial** object
 + `stim` -- array -- actual stimulus values presented to observer. Time is discretized at this point.
 + `trial_number` -- defined as `self.exp_trial.trial_number`, i.e. copied from instance of class **ExpTrial**
++ `binsize` -- integer -- number of msec spanned by a bin
++ `nbins` -- number of bins, including the 0-width bin at time t=0
 
 ### Methods:
 + `gen_stim()`  
