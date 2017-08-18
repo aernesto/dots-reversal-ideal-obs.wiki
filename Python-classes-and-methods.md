@@ -132,13 +132,17 @@ Contains set of observations resulting from a single trial, together with the fi
 
 ### Attributes:
 + `exp_trial` -- reference to parent **ExpTrial** object
-+ `observer` -- reference to parent **IdealObs** object
 + `stimulus` -- reference to parent **Stimulus** object
 + `obs_noise` -- copied from instance of class **IdealObs**
 + `trial_number` -- copied from instance of class **ExpTrial**
 + `obs` -- array -- scalar values of the actual sequential observations made during a trial
 + `llr` -- array -- value of the log-likelihood ratio computed by observer at each time step.
 + `decision` -- element of `states` representing the decision made by the observer at end of trial
++ `expt` -- inherited
++ `prior_h` -- array -- inherited
++ `prior_states` -- array -- inherited
++ `dt` -- scalar -- inherited
++ `obs_noise` -- scalar -- inherited
 
 ### Methods:
 + `gen_obs()`  
@@ -147,6 +151,8 @@ Generates the observations, given a stimulus array as input. For simplicity, mer
 this is the bulk of the code. It implements the sequential inference process that fills in the array `llr`.
 Code exists already in MATLAB.
 
++ `lh()`  
+inherited
 # Launching a set of simulations
 We describe here in plain English how a user might launch a set of simulations.
 
