@@ -5,6 +5,18 @@ We want to build a code architecture in Python that will render the simulations 
 - interpret.
 
 To this end, we plan on matching general classes in our code with global concepts in our research.  
+# A note on time discretization
+
+In its simplest form, the code sets the same time step for stimulus presentation and ideal-observer observation. That is, we don't consider that the stimulus is sampled from a continuous process (as in the image frames composing the video of a visual stimulus), nor that the observer sub-samples the stimulus (as if, out of 40 images frames presented in 1 second, only 10 are processed by the observer).
+
+Also, we start counting bins from 0, and all bins but the first one have the same delta t width. If, heuristically, one needs to map a continuous stimulus onto our discrete framework, then consider the following mapping:
+1. bin 0 corresponds to the first observation, which is made at time t=0. This bin has 0-width.
+2. bin 1 corresponds to the second observation, which is made at time t= delta t. This bin has delta t-width
+3. bin 2 corresponds to the third observation, which is made at time t=2 x delta t. This bin has delta t-width  
+...  
+etc.  
+until  
+4. bin N + 1 corresponds to the N+1st observation, which is made at time t =N x delta t = T. This bin has delta t-width.
 
 # List of classes and their methods
 ![class diagram](./images/classdiag.png)
